@@ -1,23 +1,11 @@
-astroid==3.3.11
-certifi==2025.11.12
-charset-normalizer==3.4.4
-colorama==0.4.6
-dill==0.4.0
-flake8==7.3.0
-idna==3.11
-importlib_metadata==8.7.0
-isort==6.1.0
-mccabe==0.7.0
-platformdirs==4.4.0
-pycodestyle==2.14.0
-pyflakes==3.4.0
-pylint==3.3.9
-# Editable install with no version control (python_programing==1.0.0)
--e c:\users\hp\pycharmprojects\pythonproject
-requests==2.32.5
-termcolor==3.1.0
-tomli==2.3.0
-tomlkit==0.13.3
-typing_extensions==4.15.0
-urllib3==2.5.0
-zipp==3.23.0
+# AI-LogBridge Django API - 実行時依存 (Runtime dependencies)
+# インストール: pip install -r requirements.txt
+
+# Web フレームワーク
+Django>=4.2,<5.0
+
+# MySQL ドライバ (settings.py の django.db.backends.mysql 用)
+mysqlclient>=2.2.0
+
+# 外部API呼び出し
+requests>=2.32.0

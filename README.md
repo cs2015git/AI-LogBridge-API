@@ -1,4 +1,14 @@
-# 📄 README: AI-LogBridge API
+# 📄 README: AI-LogBridge API (Django / Python)
+
+> **このリポジトリは Python (Django) 実装です。**
+> C# (ASP.NET Core) 実装は別リポジトリ
+> [AI-LogBridge-NET-API](https://github.com/cs2015git/AI-LogBridge-NET-API) に独立しています。
+> 両者は同一設計・同一の MySQL スキーマ (`ai_analysis_log`) を共有します。
+>
+> *This repository is the Python (Django) implementation. The C# (ASP.NET Core)
+> implementation lives in a separate repository:
+> [AI-LogBridge-NET-API](https://github.com/cs2015git/AI-LogBridge-NET-API).
+> Both share the same design and the same MySQL schema (`ai_analysis_log`).*
 
 ## I. 概要とプロジェクトの目的 (Project Overview and Goals)
 
@@ -81,7 +91,13 @@ python manage.py runserver
 | :--- | :--- | :--- | :--- |
 | **正常系 (Success)** | `/api/aianalysis/analyze/` | `{"imagePath": "/image/success.jpg"}` | **200 OK**。DBに成功ログと分析結果を保存 (Saves success log and analysis result to DB)。 |
 | **失敗系 (Failure - API Mock)** | `/api/aianalysis/analyze/` | `{"imagePath": "/image/error.jpg"}` | **200 OK**。DBにエラーコード（`E50012`）と失敗フラグを保存 (Saves error code and failure flag to DB)。 |
-| **不正JSON (Invalid JSON)** | `/api/aianalysis/analyze/` | `{"imagePath": "/image/invalid.jpg"}` | **500 Internal Server Error**。DBに `JSONDecodeError` の詳細を保存 (Saves `JSONDecodeError` details to DB)。 |
+| **バリデーション失敗 (Validation)** | `/api/aianalysis/analyze/` | `{}` (imagePath 無し) | **400 Bad Request**。DBに検証エラーログを保存 (Saves a validation-error log to DB)。 |
+
+> 接続エラーや外部APIの不正JSON応答 (`JSONDecodeError`) で **500** を返す異常系ロジックは、
+> ユニットテスト (`test_03`, `test_05`) で完全に検証しています。モックエンドポイントは常に正しいJSONを返すため、
+> これらの500系はテストでのみ再現します
+> (The 500 error-handling paths for connection errors and invalid JSON responses are
+> fully verified by unit tests; the live mock always returns valid JSON.)
 
 -----
 

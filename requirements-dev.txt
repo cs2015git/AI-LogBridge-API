@@ -1,0 +1,7 @@
+# 開発・静的解析ツール (Development & linting tools, 実行時には不要)
+# インストール: pip install -r requirements-dev.txt
+-r requirements.txt
+
+flake8>=7.3.0
+pylint>=3.3.0
+isort>=6.1.0
