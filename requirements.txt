@@ -1,8 +1,8 @@
 # AI-LogBridge Django API - 実行時依存 (Runtime dependencies)
 # インストール: pip install -r requirements.txt
 
-# Web フレームワーク
-Django>=4.2,<5.0
+# Web フレームワーク (Python 3.13/3.14 対応のため 5.1 系)
+Django>=5.1,<5.2
 
 # MySQL ドライバ (settings.py の django.db.backends.mysql 用)
 mysqlclient>=2.2.0
