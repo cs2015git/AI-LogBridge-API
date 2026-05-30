@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 # プロジェクトのルートディレクトリを定義
@@ -5,9 +6,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # セキュリティ設定
-SECRET_KEY = 'secret-key'
+# SECRET_KEY は環境変数から取得する（未設定時は開発用のフォールバック値）
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-insecure-secret-key')
 
-DEBUG = True
+# DEBUG も環境変数で切り替え可能（本番では DJANGO_DEBUG=False を設定）
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 # 本番環境ではドメイン名をリストで設定する
 ALLOWED_HOSTS = []
@@ -69,11 +72,11 @@ ASGI_APPLICATION = 'ai_log_bridge.asgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'ai_analysis_db',
-        'USER': 'root',
-        'PASSWORD': 'mypassword',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+        'NAME': os.environ.get('DB_NAME', 'ai_analysis_db'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
 
